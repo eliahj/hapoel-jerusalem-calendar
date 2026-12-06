@@ -462,11 +462,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "מכבי אשדוד",
-      "site_venue": "",
+      "site_venue": "הקריה, אשדוד",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26750-5": {
       "uid": "26750-5",
@@ -475,11 +475,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "הפועל אילת",
-      "site_venue": "",
+      "site_venue": "אולם בגין, אילת",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26751-5": {
       "uid": "26751-5",
@@ -488,11 +488,11 @@
       "competition": "(לא סופי)",
       "is_home": true,
       "opponent": "נס ציונה",
-      "site_venue": "",
+      "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26763-5": {
       "uid": "26763-5",
@@ -501,11 +501,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "הפועל העמק",
-      "site_venue": "",
+      "site_venue": "היכל חיים אוחיון, גן נר",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26773-5": {
       "uid": "26773-5",
@@ -514,11 +514,11 @@
       "competition": "(לא סופי)",
       "is_home": true,
       "opponent": "הפועל ת\"א",
-      "site_venue": "",
+      "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26780-5": {
       "uid": "26780-5",
@@ -527,11 +527,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "מכבי רמת גן",
-      "site_venue": "",
+      "site_venue": "זיסמן, רמת גן",
       "channel": null,
       "score": null,
-      "sequence": 1,
-      "updated": "2026-11-11T12:27:39+00:00"
+      "sequence": 2,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26791-5": {
       "uid": "26791-5",
@@ -540,11 +540,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "קריית אתא",
-      "site_venue": "",
+      "site_venue": "רמז, קריית אתא",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26795-5": {
       "uid": "26795-5",
@@ -553,11 +553,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "הפועל ב\"ש",
-      "site_venue": "",
+      "site_venue": "הקונכייה, באר שבע",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26802-5": {
       "uid": "26802-5",
@@ -566,11 +566,11 @@
       "competition": "(לא סופי)",
       "is_home": true,
       "opponent": "בני הרצליה",
-      "site_venue": "",
+      "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26811-5": {
       "uid": "26811-5",
@@ -579,11 +579,11 @@
       "competition": "(לא סופי)",
       "is_home": true,
       "opponent": "מכבי ת\"א",
-      "site_venue": "",
+      "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26814-5": {
       "uid": "26814-5",
@@ -592,11 +592,11 @@
       "competition": "(לא סופי)",
       "is_home": false,
       "opponent": "גליל עליון",
-      "site_venue": "",
+      "site_venue": "כפר בלום",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26821-5": {
       "uid": "26821-5",
@@ -605,11 +605,11 @@
       "competition": "(לא סופי)",
       "is_home": true,
       "opponent": "ראשון לציון",
-      "site_venue": "",
+      "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     },
     "26833-5": {
       "uid": "26833-5",
@@ -618,11 +618,11 @@
       "competition": "(לא סופי)",
       "is_home": true,
       "opponent": "הפועל חולון",
-      "site_venue": "",
+      "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-06T14:11:21+00:00"
     }
   }
 }
