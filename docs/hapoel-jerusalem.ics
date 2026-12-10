@@ -363,15 +363,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26704-5@hapoel-jerusalem-calendar
-DTSTAMP:20261108T172310Z
-LAST-MODIFIED:20261108T172310Z
-SEQUENCE:1
+DTSTAMP:20261210T203620Z
+LAST-MODIFIED:20261210T203620Z
+SEQUENCE:2
 DTSTART;TZID=Asia/Jerusalem:20261213T183000
 DTEND;TZID=Asia/Jerusalem:20261213T203000
-SUMMARY:נס ציונה בנס ציונה
+SUMMARY:נס ציונה בנס ציונה | 5STARS
 DESCRIPTION:ליגת Winner סל\, מחזור 9\nמשחק חוץ\nמיקו
- ם: לב המושבה\, נס ציונה\nשידור: טרם נקבע\nעו
- דכן: 08/11/2026 19:23
+ ם: לב המושבה\, נס ציונה\nשידור: 5STARS\nעודכן: 1
+ 0/12/2026 22:36
 LOCATION:לב המושבה\, נס ציונה
 TRANSP:TRANSPARENT
 END:VEVENT
