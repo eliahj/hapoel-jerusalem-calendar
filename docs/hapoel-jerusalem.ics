@@ -444,15 +444,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26726-5@hapoel-jerusalem-calendar
-DTSTAMP:20261119T140835Z
-LAST-MODIFIED:20261119T140835Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
+DTSTAMP:20261218T105641Z
+LAST-MODIFIED:20261218T105641Z
+SEQUENCE:2
+DTSTART;TZID=Asia/Jerusalem:20270102T191500
+DTEND;TZID=Asia/Jerusalem:20270102T211500
 SUMMARY:ראשון לציון בראשון
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: בית מכבי\,
-  ראשל"צ\nשידור: טרם נקבע\nשעת המשחק טרם נקב
- עה\nעודכן: 19/11/2026 16:08
+DESCRIPTION:ליגת Winner סל\, מחזור 12\nמשחק חוץ\nמיקו
+ ם: בית מכבי\, ראשל"צ\nשידור: טרם נקבע\nעודכן
+ : 18/12/2026 12:56
 LOCATION:בית מכבי\, ראשל"צ
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -471,15 +471,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26733-5@hapoel-jerusalem-calendar
-DTSTAMP:20261119T140835Z
-LAST-MODIFIED:20261119T140835Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
+DTSTAMP:20261218T105641Z
+LAST-MODIFIED:20261218T105641Z
+SEQUENCE:2
+DTSTART;TZID=Asia/Jerusalem:20270110T183000
+DTEND;TZID=Asia/Jerusalem:20270110T203000
 SUMMARY:גליל עליון בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 19/11/2026 16:08
+DESCRIPTION:ליגת Winner סל\, מחזור 13\nמשחק בית\nמיקו
+ ם: פיס ארנה\, ירושלים\nשידור: טרם נקבע\nעוד
+ כן: 18/12/2026 12:56
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -405,16 +405,16 @@
     },
     "26726-5": {
       "uid": "26726-5",
-      "date": "2027-01-03",
-      "time": null,
-      "competition": "(לא סופי)",
+      "date": "2027-01-02",
+      "time": "19:15",
+      "competition": "ליגת Winner סל, מחזור 12",
       "is_home": false,
       "opponent": "ראשון לציון",
       "site_venue": "בית מכבי, ראשל\"צ",
       "channel": null,
       "score": null,
-      "sequence": 1,
-      "updated": "2026-11-19T14:08:35+00:00"
+      "sequence": 2,
+      "updated": "2026-12-18T10:56:41+00:00"
     },
     "10007-1012": {
       "uid": "10007-1012",
@@ -432,15 +432,15 @@
     "26733-5": {
       "uid": "26733-5",
       "date": "2027-01-10",
-      "time": null,
-      "competition": "(לא סופי)",
+      "time": "18:30",
+      "competition": "ליגת Winner סל, מחזור 13",
       "is_home": true,
       "opponent": "גליל עליון",
       "site_venue": "פיס ארנה, ירושלים",
       "channel": null,
       "score": null,
-      "sequence": 1,
-      "updated": "2026-11-19T14:08:35+00:00"
+      "sequence": 2,
+      "updated": "2026-12-18T10:56:41+00:00"
     },
     "10012-1012": {
       "uid": "10012-1012",
