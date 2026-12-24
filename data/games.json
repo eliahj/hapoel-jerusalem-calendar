@@ -385,10 +385,10 @@
       "is_home": true,
       "opponent": "קריית אתא",
       "site_venue": "פיס ארנה, ירושלים",
-      "channel": null,
+      "channel": "5PLUS",
       "score": null,
-      "sequence": 2,
-      "updated": "2026-11-22T22:14:39+00:00"
+      "sequence": 3,
+      "updated": "2026-12-24T12:08:33+00:00"
     },
     "10006-1012": {
       "uid": "10006-1012",
@@ -398,10 +398,10 @@
       "is_home": true,
       "opponent": "לה מאן",
       "site_venue": "בלגרד",
-      "channel": null,
+      "channel": "ספורט1",
       "score": null,
-      "sequence": 0,
-      "updated": "2026-11-05T12:27:25+00:00"
+      "sequence": 1,
+      "updated": "2026-12-24T12:08:33+00:00"
     },
     "26726-5": {
       "uid": "26726-5",
@@ -411,10 +411,10 @@
       "is_home": false,
       "opponent": "ראשון לציון",
       "site_venue": "בית מכבי, ראשל\"צ",
-      "channel": null,
+      "channel": "5MAX",
       "score": null,
-      "sequence": 2,
-      "updated": "2026-12-18T10:56:41+00:00"
+      "sequence": 3,
+      "updated": "2026-12-24T12:08:33+00:00"
     },
     "10007-1012": {
       "uid": "10007-1012",
