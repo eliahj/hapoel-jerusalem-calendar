@@ -1,6 +1,6 @@
 # Names used in the calendar titles. Edit freely: the next run applies your changes.
 
-# Opponent names, as the club's site writes them.
+# Opponent names, after the site_names replacements below.
 #   name: name shown in the title (omit to keep the site's name)
 #   venue: short location used when the site gives no usable venue for an away game
 #   venue_full: full venue name shown in the event's location field
@@ -20,13 +20,13 @@ opponents:
   ראשון לציון: {venue: בראשון, venue_full: 'בית מכבי, ראשל"צ'}
   הפועל אילת: {venue: באילת, venue_full: אילת}
   הפועל העמק: {venue: בגן נר, venue_full: 'היכל חיים אוחיון, גן נר'}
-  מכבי ר"ג: {venue: ברמת גן, venue_full: 'זיסמן, רמת גן'}
+  מכבי רמת גן: {venue: ברמת גן, venue_full: 'זיסמן, רמת גן'}
   קריית אתא: {venue: בקריית אתא, venue_full: 'רמז, קריית אתא'}
   הפועל ב"ש: {venue: בבאר שבע, venue_full: 'הקונכייה, באר שבע'}
   גליל עליון: {venue: בכפר בלום, venue_full: כפר בלום}
   הפועל חולון: {venue: בחולון, venue_full: 'היכל טוטו, חולון'}
 
-# Short location for each venue name the site uses.
+# Short location for each venue name.
 venues:
   פיס ארנה, ירושלים: בארנה
   בלגרד: בבלגרד
@@ -50,6 +50,9 @@ venues:
   לב המושבה, נס ציונה: בנס ציונה
   רמז, קריית אתא: בקריית אתא
   בית מכבי, ראשל"צ: בראשון
+  אולם בגין, אילת: באילת
+  רוסטוק: ברוסטוק
+  ריגה: בריגה
 
 # Channel names, as the site writes them, when they should look different in the title.
 channels:
@@ -58,3 +61,24 @@ channels:
   ספורט3: ספורט 3
   ספורט4: ספורט 4
   ספורט5: ספורט 5
+
+# The club's site writes some opponents differently. Left: the site's name. Right: the name used above.
+site_names:
+  מכבי תל אביב: 'מכבי ת"א'
+  הפועל תל אביב: 'הפועל ת"א'
+  הפועל באר שבע: 'הפועל ב"ש'
+  עירוני נס ציונה: נס ציונה
+  מכבי ראשון לציון: ראשון לציון
+  מכבי עירוני רמת גן: מכבי רמת גן
+  עירוני קריית אתא: קריית אתא
+  הפועל גליל עליון: גליל עליון
+  רוסטוק סיוולוס: רוסטוק סיוולבס
+  צדביטה אולימפיה ליובליאנה: צדביטה אולימפיה
+  סאן פבלו בורגוס: בורגוס
+  דרטונה באסקט: דרטונה
+
+# Competition names shown in the event details. Left: the site's name.
+competitions:
+  ליגת העל: ליגת Winner סל
+  League Cup: גביע ווינר סל
+  Club Friendly Games: משחקי הכנה

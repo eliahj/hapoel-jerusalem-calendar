@@ -498,183 +498,183 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26743-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:מכבי אשדוד באשדוד
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: הקריה\, אש
- דוד\nשידור: טרם נקבע\nשעת המשחק טרם נקבעה\n
- עודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: הקריה\,
+  אשדוד\nשידור: טרם נקבע\nשעת המשחק טרם נקב
+ עה\nעודכן: 29/12/2026 16:00
 LOCATION:הקריה\, אשדוד
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26750-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
-SUMMARY:הפועל אילת
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: אולם בגין
- \, אילת\nשידור: טרם נקבע\nשעת המשחק טרם נקב
- עה\nעודכן: 06/12/2026 16:11
+SUMMARY:הפועל אילת באילת
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: אולם ב
+ גין\, אילת\nשידור: טרם נקבע\nשעת המשחק טרם 
+ נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:אולם בגין\, אילת
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26751-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:נס ציונה בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק בית\nמיקום: פיס אר
+ נה\, ירושלים\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26763-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:הפועל העמק בגן נר
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: היכל חיים
-  אוחיון\, גן נר\nשידור: טרם נקבע\nשעת המשחק 
- טרם נקבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: היכל ח
+ יים אוחיון\, גן נר\nשידור: טרם נקבע\nשעת המ
+ שחק טרם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:היכל חיים אוחיון\, גן נר
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26773-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:הפועל ת"א בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק בית\nמיקום: פיס אר
+ נה\, ירושלים\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26780-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:2
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:מכבי רמת גן ברמת גן
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: זיסמן\, רמ
- ת גן\nשידור: טרם נקבע\nשעת המשחק טרם נקבעה\
- nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: זיסמן\,
+  רמת גן\nשידור: טרם נקבע\nשעת המשחק טרם נקב
+ עה\nעודכן: 29/12/2026 16:00
 LOCATION:זיסמן\, רמת גן
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26791-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:קריית אתא בקריית אתא
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: רמז\, קריי
- ת אתא\nשידור: טרם נקבע\nשעת המשחק טרם נקבע
- ה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: רמז\, ק
+ ריית אתא\nשידור: טרם נקבע\nשעת המשחק טרם נ
+ קבעה\nעודכן: 29/12/2026 16:00
 LOCATION:רמז\, קריית אתא
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26795-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:הפועל ב"ש בבאר שבע
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: הקונכייה\
- , באר שבע\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: הקונכי
+ יה\, באר שבע\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:הקונכייה\, באר שבע
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26802-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:בני הרצליה בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק בית\nמיקום: פיס אר
+ נה\, ירושלים\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26811-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:מכבי ת"א בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק בית\nמיקום: פיס אר
+ נה\, ירושלים\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26814-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:גליל עליון בכפר בלום
-DESCRIPTION:(לא סופי)\nמשחק חוץ\nמיקום: כפר בלום\n
- שידור: טרם נקבע\nשעת המשחק טרם נקבעה\nעודכ
- ן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק חוץ\nמיקום: כפר בל
+ ום\nשידור: טרם נקבע\nשעת המשחק טרם נקבעה\nע
+ ודכן: 29/12/2026 16:00
 LOCATION:כפר בלום
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26821-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:ראשון לציון בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק בית\nמיקום: פיס אר
+ נה\, ירושלים\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:game-26833-5@hapoel-jerusalem-calendar
-DTSTAMP:20261206T141121Z
-LAST-MODIFIED:20261206T141121Z
-SEQUENCE:1
+DTSTAMP:20261229T140020Z
+LAST-MODIFIED:20261229T140020Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:הפועל חולון בארנה
-DESCRIPTION:(לא סופי)\nמשחק בית\nמיקום: פיס ארנה\,
-  ירושלים\nשידור: טרם נקבע\nשעת המשחק טרם נ
- קבעה\nעודכן: 06/12/2026 16:11
+DESCRIPTION:ליגת Winner סל\nמשחק בית\nמיקום: פיס אר
+ נה\, ירושלים\nשידור: טרם נקבע\nשעת המשחק טר
+ ם נקבעה\nעודכן: 29/12/2026 16:00
 LOCATION:פיס ארנה\, ירושלים
 TRANSP:TRANSPARENT
 END:VEVENT

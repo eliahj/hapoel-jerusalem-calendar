@@ -1,7 +1,8 @@
 """Build a subscribable calendar of Hapoel Jerusalem basketball games with TV channels.
 
-Source: the schedule on the club's official site. Saved game data lives in
-data/games.json and the calendar is written to docs/hapoel-jerusalem.ics.
+Source: the schedule on the club's official site. It has no TV channels, venues or game IDs,
+so games are matched to the saved ones in data/games.json, which keep those details.
+The calendar is written to docs/hapoel-jerusalem.ics.
 Nothing is written if the fetch or the safety checks fail.
 """
 
@@ -12,7 +13,7 @@ import json
 import re
 import sys
 import urllib.request
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,31 +26,22 @@ STORE_PATH = ROOT / "data" / "games.json"
 ICS_PATH = ROOT / "docs" / "hapoel-jerusalem.ics"
 MAPPINGS_PATH = ROOT / "mappings.yaml"
 
-SCHEDULE_URL = "https://www.hapoel.co.il/games.asp?cYear={season}&Board=0&cMode=2&lang="
+SCHEDULE_URL = "https://hapoel.co.il/schedule/"
 USER_AGENT = "Mozilla/5.0 (compatible; hapoel-jerusalem-calendar)"
-SELF_NAME = "הפועל י-ם"
+SELF_NAME = "הפועל ירושלים"
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 
-HEBREW_MONTHS = {
-    "בינואר": 1, "בפברואר": 2, "במרץ": 3, "באפריל": 4, "במאי": 5, "ביוני": 6,
-    "ביולי": 7, "באוגוסט": 8, "בספטמבר": 9, "באוקטובר": 10, "בנובמבר": 11, "בדצמבר": 12,
-}
-# Same numbering as date.weekday(): Monday is 0.
-HEBREW_WEEKDAYS = {"שני": 0, "שלישי": 1, "רביעי": 2, "חמישי": 3, "שישי": 4, "שבת": 5, "ראשון": 6}
-NO_CHANNEL_TEXT = "שידור טרם נקבע"
-HOME_TEXT = "משחק בית"
-AWAY_TEXT = "משחק חוץ"
+NO_TIME_TEXT = "טרם נקבע"
+NOT_FINAL_TEXT = "(לא סופי)"  # The old site's placeholder competition for later games.
 EUROCUP_TEXT = "יורוקאפ"
 AWAY_TITLE_TEXT = "בחוץ"
 BELGRADE = "בלגרד"
 HOME_ARENA = "פיס ארנה, ירושלים"
 GAME_MINUTES = 120
-MAX_WEEKDAY_MISMATCHES = 3
 
-DATE_RE = re.compile(r"^(\d{1,2})\s+(\S+),\s*(\S+)\s*(\d{1,2}:\d{2})?$")
-# The link's "&gt=" parameter is decoded as ">=" when the HTML is parsed.
-LINK_RE = re.compile(r"GameId=(\d+)(?:&gt=|>=)(\d+)")
-SCORE_RE = re.compile(r"^\d+:\d+$")
+SCORE_RE = re.compile(r"^(\d+)\s*:\s*(\d+)$")
+KNOWN_STATUSES = {"not_started", "finished"}
+CANCELLED_STATUSES = {"cancelled", "canceled"}
 
 VTIMEZONE = [
     "BEGIN:VTIMEZONE",
@@ -86,7 +78,7 @@ class Game:
     opponent: str
     site_venue: str
     channel: str | None
-    score: str | None  # "home:away" as shown by the site, None before the game
+    score: str | None  # "away:home", None before the game
 
 
 def current_season(today: date) -> int:
@@ -94,10 +86,8 @@ def current_season(today: date) -> int:
     return today.year + 1 if today.month >= 8 else today.year
 
 
-def fetch_schedule(season: int) -> str:
-    request = urllib.request.Request(
-        SCHEDULE_URL.format(season=season), headers={"User-Agent": USER_AGENT}
-    )
+def fetch_schedule() -> str:
+    request = urllib.request.Request(SCHEDULE_URL, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             return response.read().decode("utf-8")
@@ -105,21 +95,16 @@ def fetch_schedule(season: int) -> str:
         raise ScheduleError(f"Could not fetch the schedule: {error}") from error
 
 
-def parse_schedule(page: str, season: int) -> list[Game]:
-    soup = BeautifulSoup(page, "html.parser")
-    blocks = soup.select("div.game")
-    games = []
-    mismatches = []
-    for block in blocks:
-        game, weekday_ok = _parse_game(block, season)
-        games.append(game)
-        if not weekday_ok:
-            mismatches.append(game.date)
-    if mismatches:
-        print(f"WARNING: weekday doesn't match the date for: {', '.join(mismatches)}")
-    if len(mismatches) > MAX_WEEKDAY_MISMATCHES:
-        raise ScheduleError(f"Too many date mismatches ({len(mismatches)}); the page may have changed")
-    return games
+def parse_schedule(page: str, season: int, mappings: dict) -> list[Game]:
+    """Read the season's games. Their uid is empty until match_games assigns one."""
+    label = f"{season - 1}/{season % 100:02d}"
+    rows = BeautifulSoup(page, "html.parser").select("div.schedule-row")
+    return [
+        _parse_game(row, mappings)
+        for row in rows
+        if row.get("data-season-year") == label
+        and row.get("data-event-status") not in CANCELLED_STATUSES
+    ]
 
 
 def _clean(text: str) -> str:
@@ -127,63 +112,107 @@ def _clean(text: str) -> str:
     return " ".join(text.split())
 
 
-def _parse_game(block, season: int) -> tuple[Game, bool]:
-    date_link = block.select_one("div.date-time a")
-    if date_link is None:
-        raise ScheduleError("A game has no date; the page layout may have changed")
-    link = LINK_RE.search(date_link.get("href", ""))
-    match = DATE_RE.match(date_link.get_text(" ", strip=True))
-    if link is None or match is None:
-        raise ScheduleError(f"Could not read game date: {date_link}")
+def _parse_game(row, mappings: dict) -> Game:
+    day = row.select_one("div.schedule-row__day")
+    names = [_clean(el.get_text()) for el in row.select("span.schedule-row__team-name")]
+    center = row.select_one("div.schedule-row__center")
+    meta = row.select_one("div.schedule-row__meta span")
+    if day is None or center is None or meta is None:
+        raise ScheduleError("A game is missing details; the page layout may have changed")
+    try:
+        start = datetime.fromisoformat(day.get("data-start", "")).astimezone(ISRAEL)
+    except ValueError as error:
+        raise ScheduleError(f"Could not read game date: {day}") from error
+    if len(names) != 2 or names.count(SELF_NAME) != 1:
+        raise ScheduleError(f"Unexpected teams on {start:%Y-%m-%d}: {names}")
 
-    day, month_name, weekday_name, time = match.groups()
-    month = HEBREW_MONTHS.get(month_name)
-    if month is None:
-        raise ScheduleError(f"Unknown month: {month_name}")
-    year = season - 1 if month >= 8 else season
-    game_date = date(year, month, int(day))
-    weekday_ok = HEBREW_WEEKDAYS.get(weekday_name) == game_date.weekday()
-
-    teams_link = block.select_one("div.game-data div.text a")
-    if teams_link is None or teams_link.span is None:
-        raise ScheduleError(f"Could not read the teams for game {link.group(1)}")
-    teams = [_clean(part) for part in teams_link.get_text("|").split("|") if _clean(part)]
-    if len(teams) != 3 or SELF_NAME not in (teams[0], teams[2]):
-        raise ScheduleError(f"Unexpected teams for game {link.group(1)}: {teams}")
-    listed_first = teams[0] == SELF_NAME
-    opponent = teams[2] if listed_first else teams[0]
-
-    # Fields are identified by content: their positions shift when a value is missing.
-    texts = [_clean(el.get_text()) for el in block.select("div.game-type div.text")]
-    labels = [_clean(el.get_text()) for el in block.select("div.game-type div.stadium")]
-    site_venue = texts[0] if texts else ""
-    raw_channel = texts[1] if len(texts) > 1 else ""
-    channel = None if raw_channel in ("", NO_CHANNEL_TEXT) else raw_channel
-
-    if HOME_TEXT in labels:
-        is_home = True
-    elif AWAY_TEXT in labels:
-        is_home = False
-    else:
-        is_home = listed_first  # Cup and preseason games carry no label.
-
-    cycle = block.select_one("div.cycle")
-    raw_score = block.select_one("div.score")
-    score_text = raw_score.get_text(strip=True) if raw_score else ""
-    score = score_text if SCORE_RE.match(score_text) and score_text != "0:0" else None
-
-    game = Game(
-        uid=f"{link.group(1)}-{link.group(2)}",
-        date=game_date.isoformat(),
-        time=time,
-        competition=_clean(cycle.get_text()) if cycle else "",
+    is_home = names[0] == SELF_NAME
+    opponent = names[1] if is_home else names[0]
+    competition = _clean(meta.get_text())
+    status = row.get("data-event-status")
+    if status not in KNOWN_STATUSES:
+        print(f"WARNING: unknown status '{status}' for {start:%Y-%m-%d} {opponent}")
+    center_text = _clean(center.get_text())
+    # The site puts the home score first; saved scores have it last.
+    score = SCORE_RE.match(center_text) if status == "finished" else None
+    return Game(
+        uid="",
+        date=start.date().isoformat(),
+        time=None if center_text == NO_TIME_TEXT else f"{start:%H:%M}",
+        competition=mappings.get("competitions", {}).get(competition, competition),
         is_home=is_home,
-        opponent=opponent,
-        site_venue=site_venue,
-        channel=channel,
-        score=score,
+        opponent=mappings.get("site_names", {}).get(opponent, opponent),
+        site_venue="",
+        channel=None,
+        score=f"{score.group(2)}:{score.group(1)}" if score else None,
     )
-    return game, weekday_ok
+
+
+def match_games(parsed: list[Game], store: dict) -> list[Game]:
+    """Link each game to its saved event, so updates don't create duplicates.
+
+    The site has no game IDs. Same opponent and date is the same game; otherwise a game that
+    moved is the nearest saved one without a result, with the same opponent, side and competition.
+    """
+    saved = dict(store.get("games", {}))
+    used = set(saved)
+    matches: dict[int, str] = {}
+    for index, game in enumerate(parsed):
+        for uid, old in saved.items():
+            if (old["date"], old["opponent"]) == (game.date, game.opponent):
+                matches[index] = uid
+                del saved[uid]
+                break
+    for index, game in enumerate(parsed):
+        if index in matches:
+            continue
+        candidates = [
+            uid
+            for uid, old in saved.items()
+            if not old["score"]
+            and (old["opponent"], old["is_home"]) == (game.opponent, game.is_home)
+            and (
+                old["competition"] in (game.competition, NOT_FINAL_TEXT)
+                or old["competition"].startswith(f"{game.competition},")
+            )
+        ]
+        if candidates:
+            day = date.fromisoformat(game.date)
+            uid = min(candidates, key=lambda u: abs(date.fromisoformat(saved[u]["date"]) - day))
+            matches[index] = uid
+            del saved[uid]
+
+    result = []
+    for index, game in enumerate(parsed):
+        uid = matches.get(index)
+        if uid is None:
+            base = uid = f"{game.date}-{'home' if game.is_home else 'away'}"
+            number = 2
+            while uid in used:
+                uid = f"{base}-{number}"
+                number += 1
+            used.add(uid)
+            result.append(replace(game, uid=uid))
+            continue
+        old = store["games"][uid]
+        if old["score"]:  # Finished and complete: nothing left to learn from the site.
+            result.append(Game(**{field.name: old[field.name] for field in fields(Game)}))
+            continue
+        same_side = old["is_home"] == game.is_home
+        result.append(
+            replace(
+                game,
+                uid=uid,
+                # The saved name can include the round, which the site doesn't show.
+                competition=game.competition
+                if old["competition"] == NOT_FINAL_TEXT
+                else old["competition"],
+                site_venue=old["site_venue"] if same_side else "",
+                # A game that moved to another day may be on another channel.
+                channel=old["channel"] if old["date"] == game.date else None,
+            )
+        )
+    return result
 
 
 def resolve_venue(game: Game | dict, mappings: dict) -> tuple[str | None, str]:
@@ -227,17 +256,14 @@ def merge_games(store: dict, parsed: list[Game], now: datetime, today: date) -> 
     previous = store.get("games", {})
     merged = {}
     for game in parsed:
-        fields = asdict(game)
+        values = asdict(game)
         old = previous.get(game.uid)
         if old is None:
-            merged[game.uid] = {**fields, "sequence": 0, "updated": now.isoformat()}
+            merged[game.uid] = {**values, "sequence": 0, "updated": now.isoformat()}
             continue
-        # A finished game keeps its channel if the site later drops it.
-        if not fields["channel"] and date.fromisoformat(fields["date"]) < today:
-            fields["channel"] = old.get("channel")
-        changed = any(old.get(key) != value for key, value in fields.items())
+        changed = any(old.get(key) != value for key, value in values.items())
         merged[game.uid] = {
-            **fields,
+            **values,
             "sequence": old["sequence"] + 1 if changed else old["sequence"],
             "updated": now.isoformat() if changed else old["updated"],
         }
@@ -386,7 +412,8 @@ def run(page: str | None, now: datetime, store_path: Path, ics_path: Path, mappi
     mappings = yaml.safe_load(mappings_path.read_text(encoding="utf-8"))
     store = load_store(store_path)
 
-    parsed = parse_schedule(page if page is not None else fetch_schedule(season), season)
+    parsed = parse_schedule(page if page is not None else fetch_schedule(), season, mappings)
+    parsed = match_games(parsed, store)
     check_safe(parsed, store, today, season)
     merged = merge_games(store, parsed, now, today)
     report_unmapped(merged["games"], mappings)
