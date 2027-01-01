@@ -458,15 +458,15 @@
     "26743-5": {
       "uid": "26743-5",
       "date": "2027-01-17",
-      "time": null,
+      "time": "18:30",
       "competition": "ליגת Winner סל",
       "is_home": false,
       "opponent": "מכבי אשדוד",
       "site_venue": "הקריה, אשדוד",
       "channel": null,
       "score": null,
-      "sequence": 2,
-      "updated": "2026-12-29T14:00:20+00:00"
+      "sequence": 3,
+      "updated": "2027-01-01T13:25:35+00:00"
     },
     "26750-5": {
       "uid": "26750-5",
